@@ -1,0 +1,185 @@
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  transform-origin: top center;
+}
+
+
+header p:hover {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+/* make the wrapper size itself to the content and add 20px extra bottom space */
+.some-div-insta {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;   /* <-- important: don't stretch children vertically */
+  padding-bottom: 20px;      /* gives you "grid height + 20px" */
+  box-sizing: border-box;
+}
+
+.grid-container {
+  zoom: 0.7;              /* scales both visual and layout */
+  transform: none !important;  /* make sure no transform scaling */
+}
+
+
+
+/* Laptops & larger screens */
+@media (min-width: 768px) {
+  .grid-container {
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 6px;
+    transform: scale(0.6);      /* even smaller on desktops */
+  }
+}
+
+
+body, #root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  gap: 2rem;
+  background-color: black;
+}
+
+main {
+  flex: 1; /* takes up remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* center only main content vertically */
+}
+
+header, main, footer, section, div {
+  margin: 0;
+  padding: 0;
+}
+
+.pdfs-container {
+  width: 80vw;      /* ✅ no quotes */
+  margin: 0 auto;  /* center horizontally */
+}
+
+/* Minimal font setup */
+* {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400; /* default weight */
+  font-style: normal;
+}
+
+
+/* download form styles */
+.modal-content {
+    border: 1px solid;
+    border-radius: 10px;
+    padding: 10px;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-overlay .modal-actions{
+    display: flex;
+    justify-content: center;
+}
+
+
+/* enquiry form */
+
+.enquiry-form-footer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.enquiry-form {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.enquiry-form h3 {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.enquiry-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+}
+
+.enquiry-form input:focus {
+  border-color: #0b5fff;
+  box-shadow: 0 0 4px rgba(11, 95, 255, 0.3);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.submit-btn {
+  background: #57aef1ff;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover:enabled {
+  background: #0b5fff;
+}
+
+.submit-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+
+.hero-bg {
+  height: 100vh;
+  width: 100%;
+  background-image: url("/pexels-andreimike-1271619.jpg");
+  background-size: cover;     /* crop + fill */
+  background-position: center; /* center focus */
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.hero-content {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 0px 2px 6px rgba(0,0,0,0.5);
+}
